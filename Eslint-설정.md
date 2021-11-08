@@ -1,0 +1,1 @@
+https://github.com/google/eslint-config-google

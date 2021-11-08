@@ -1,0 +1,2 @@
+* [스크럼 템플릿](https://kdt-gitlab.elice.io/002-part3-cnn/team1/project-template/-/wikis/%5B%ED%85%9C%ED%94%8C%EB%A6%BF%5D-%EC%8A%A4%ED%81%AC%EB%9F%BC)
+* [프로젝트 기획서 템플릿](https://kdt-gitlab.elice.io/002-part3-cnn/team1/project-template/-/wikis/%5B%ED%85%9C%ED%94%8C%EB%A6%BF%5D-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EA%B8%B0%ED%9A%8D%EC%84%9C)

@@ -363,7 +363,7 @@ DB에 저장되어있는 유저 그림, 화가 그림 💡
 
 ---
 
-1. user
+1. user (유저 정보 테이블)
     
     ```
     user table
@@ -373,7 +373,7 @@ DB에 저장되어있는 유저 그림, 화가 그림 💡
     - nickname   (varchar(32), not null, unique)
     ```
     
-2. painting 모든 그림이 갖는 공통적 특성
+2. painting (모든 그림이 갖는 공통적 특성)
     
     ```
     painting table
@@ -381,9 +381,9 @@ DB에 저장되어있는 유저 그림, 화가 그림 💡
     - user_id    (int, fk, not null)          // user table의 id
     - artist_id (int, fk, not null)           // artist table의 id
     - img_url    (varchar(64), not null)      // 이미지 저장 경로
-    - like       (int, default=0)             // 좋아요
-    - created_at (date, not null)             // 
-    - group      (int, fk, not null)          // 
+    - like       (int, default=0)             // 좋아요 개수
+    - created_at (date, not null)             // 생성일
+    - group      (int, fk, not null)          // 유저가 어떤 기능(화풍분석? style-transfer?)을 사용한 결과물인지 기록
     ```
     
 3. style
@@ -392,16 +392,12 @@ DB에 저장되어있는 유저 그림, 화가 그림 💡
     painting table
     - id          (int, pk)
     - painting_id (int, fk, not null)          // painting table 참조
-    - artist_1    (int, fk, not null)
-    - artist_2    (int, fk, not null)
-    - artist_3    (int, fk, not null)
-    - artist_4    (int, fk, not null)
-    - artist_5    (int, fk, not null)
-    - score_1     (float,  not null)
-    - score_2     (float, fk, not null)
-    - score_3     (float, fk, not null)
-    - score_4     (float, fk, not null)
-    - score_5     (float, fk, not null)
+    - artists_id    (int, fk, not null)        // 유사도 상위 5명의 id를 "_"로 join하여 저장
+    - score_1     (float,  not null)           // 가장 높은 점수
+    - score_2     (float, fk, not null)        // 2번째로 높은 점수
+    - score_3     (float, fk, not null)        // 3번째..
+    - score_4     (float, fk, not null)        // 4번째..
+    - score_5     (float, fk, not null)        // 5번째..
     ```
     
 4. artist
@@ -428,7 +424,11 @@ DB에 저장되어있는 유저 그림, 화가 그림 💡
     ```
     
 6. group
-    
+|id| name|
+|---|----------|
+|1|화풍분석|
+|2|화풍전환|
+
     ```
     - id  (int, pk)
     - name (varchar(32), not null)

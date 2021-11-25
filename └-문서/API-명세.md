@@ -303,38 +303,77 @@ paintings api를 화가용, 유저용 두 개로 나누기 💡
 
 # DB
 
+[ERD 링크](https://drive.google.com/file/d/1gEhOnPYwUy3AHplGdF6zql8uF2Xiy743/view?usp=sharing)
+
 ---
 
 1. user
     
-    ```json
+    ```
     user table
     - id         (int, pk)
     - email      (varchar(32), not null, unique)
-    - pw         (binary(60), not null)
+    - pw         (varchar(64), not null)
     - nickname   (varchar(32), not null, unique)
     ```
     
-2. painting
+2. painting 모든 그림이 갖는 공통적 특성
     
-    ```json
+    ```
     painting table
     - id         (int, pk)
     - user_id    (int, fk, not null)          // user table의 id
-    - painter_id (int, fk, not null)          // painter table의 id
-    - img_url    (varchar(60), not null)      // 이미지 저장 경로
-    - like       (int, default=0)
-    - score      (int, not null)
+    - artist_id (int, fk, not null)           // artist table의 id
+    - img_url    (varchar(64), not null)      // 이미지 저장 경로
+    - like       (int, default=0)             // 좋아요
+    - created_at (date, not null)             // 
+    - group      (int, fk, not null)          // 
     ```
     
-3. painter
+3. style
     
-    ```json
-    painter table
+    ```
+    painting table
+    - id          (int, pk)
+    - painting_id (int, fk, not null)          // painting table 참조
+    - artist_1    (int, fk, not null)
+    - artist_2    (int, fk, not null)
+    - artist_3    (int, fk, not null)
+    - artist_4    (int, fk, not null)
+    - artist_5    (int, fk, not null)
+    - score_1     (float,  not null)
+    - score_2     (float, fk, not null)
+    - score_3     (float, fk, not null)
+    - score_4     (float, fk, not null)
+    - score_5     (float, fk, not null)
+    ```
+    
+4. artist
+    
+    ```
+    artist table
     - id         (int, pk)
     - name       (varchar(32), not null, unique)
     - genre      (varchar(64))
     - years      (varchar(64))
     - nation     (varchar(64))
     - desc       (varchar(256))
+    ```
+    
+5. artwork
+    
+    ```
+    - id  (int, pk)
+    - artist_id (int, fk, not null)
+    - title (varchar(32))
+    - created_at (date)
+    - img_url (varchar(64), not null)
+
+    ```
+    
+6. group
+    
+    ```
+    - id  (int, pk)
+    - name (varchar(32), not null)
     ```

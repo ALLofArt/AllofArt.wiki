@@ -59,9 +59,6 @@ access, refresh 토큰 사용 💡
 
 ### Register
 
-중복 아이디, 닉네임 별도의 api로 체크 💡
-→ URI 이름 변경 필요, POST 방식 사용
-
 - register
     1. URI
         - /register
@@ -96,7 +93,7 @@ access, refresh 토큰 사용 💡
     1. URI
         - /users
     2. method
-        - GET
+        - POST
     3. description
         - 유저 아이디 혹은 닉네임 중복 확인
     4. request
@@ -132,7 +129,7 @@ access, refresh 토큰 사용 💡
 
 ### Paintings
 
-paintings api를 화가용, 유저용 두 개로 나누기 💡
+DB에 저장되어있는 유저 그림, 화가 그림 💡
 
 - artist_paintings
     1. URI
@@ -141,14 +138,17 @@ paintings api를 화가용, 유저용 두 개로 나누기 💡
         - GET
     3. description
         - 원하는 화가의 그림을 랜덤으로 불러옴
+        - "painter": 3 → 화가 id 3의 작품 랜덤 1개
+        - "painter": 9999 → 모든 화가의 작품 중 랜덤 1개
     4. request
         
         ```json
+        // GET
         headers={
         	"type": "application/json",
         },
         params={
-        	"painter": ("monet")
+        	"artist": 1
         }
         ```
         
@@ -157,7 +157,7 @@ paintings api를 화가용, 유저용 두 개로 나누기 💡
             
             ```json
             {
-            	"imgSrc": ("/images/painter/monet_1.png")
+            	"imgSrc": "/images/artist/3_1.png"
             }
             ```
             
@@ -176,7 +176,7 @@ paintings api를 화가용, 유저용 두 개로 나누기 💡
     2. method
         - GET
     3. description
-        - 해당 유저의 그림들 불러옴 (만약 유저 페이지가 추가된다면 필요할 것으로 생각됨)
+        - 해당 유저의 그림들 모든 url을 불러옴
     4. request
         
         ```json
@@ -184,7 +184,7 @@ paintings api를 화가용, 유저용 두 개로 나누기 💡
         	"type": "application/json",
         },
         params={
-        	"painter": ("31") // user_id
+        	"user_id": 31
         }
         ```
         
@@ -193,7 +193,12 @@ paintings api를 화가용, 유저용 두 개로 나누기 💡
             
             ```json
             {
-            	"imgSrc": ("/images/users/31_1.png")
+            	"imgSrc": [
+            			"/images/users/31_1.png",
+            			"/images/users/31_2.png",
+            			"/images/users/31_3.png",
+            			...
+            						]
             }
             ```
             
@@ -221,7 +226,7 @@ paintings api를 화가용, 유저용 두 개로 나누기 💡
         
         ```json
         params={
-        	"imgSrc": ("monet_1.png")
+        	"imgSrc": ("32_1.png")
         }
         ```
         
@@ -242,16 +247,15 @@ paintings api를 화가용, 유저용 두 개로 나누기 💡
             
     
 
-### Boards
+### transfer
 
-- boards
+- transfer
     1. URI
-        - /boards
+        - /transfer
     2. method
-        - GET
+        - POST
     3. description
-        - 화가별 유저 그림 게시판의 그림 불러옴
-        - 랜덤으로 8개 limit
+        - 유저에게 보여지고 있는 [화가의 이미지](https://www.notion.so/V2-API-DB-b9a193761ec447259a068f370adb519f)와 유저가 업로드한 이미지를 섞어 저장하고, 저장된 image경로 return
     4. request
         
         ```json
@@ -259,7 +263,8 @@ paintings api를 화가용, 유저용 두 개로 나누기 💡
         	"type": "application/json",
         },
         params={
-        	"painter": ("monet")
+        	"content_image": "<string($binary)>"
+        	"style_image": "<string($binary)>"
         }
         ```
         
@@ -268,16 +273,50 @@ paintings api를 화가용, 유저용 두 개로 나누기 💡
             
             ```json
             {
-            	"imgSrc": [
-            		("/iamges/users/31_1.png"),
-            		("/iamges/users/31_2.png"),
-            		...
-            	],
-            	"userNickname": [
-            		("똥강아지"),
-            		("댕댕이"),
-            		...
-            	]
+            	"imgSrc": ("/images/user/1_1.png")
+            }
+            
+            ```
+            
+        - 403 INVALID_DATA
+            
+            ```json
+            {
+            	"msg": "INVALID_DATA"
+            }
+            ```
+            
+
+### style
+
+- style
+    1. URI
+        - /style
+    2. method
+        - POST(프라이빗한 사진일 수도 있으니까?)
+    3. description
+        - 내가 그린 그림을 유저
+    4. request
+        
+        ```json
+        headers={
+        	"type": "application/json",
+        },
+        params={
+        	"image": "<string($binary)>"
+        }
+        ```
+        
+    5. response
+        - 200 OK
+            
+            ```json
+            {
+                "Albrecht_Du_rer": 0.5412,
+                "Alfred_Sisley": 0.1234,
+                "Amedeo_Modigliani": 0.04,
+                "Andrei_Rublev": 0.0001,
+                "Andy_Warhol": 0.0024
             }
             ```
             
@@ -291,15 +330,32 @@ paintings api를 화가용, 유저용 두 개로 나누기 💡
             
     
 
-### 논의 완료된 부분
+### !Boards(메인페이지)
 
-- 결과 창에서 보여주는 화가 그림은 랜덤
-- board에서 (user painting) 페이지에서 유사도 혹은 좋아요 순으로 그림 보여줌
-
-### 논의 필요한 부분
-
-- 화가들 그림 경로가 DB에 들어갈 필요가 있을까?
-    - 현재 생각 → /statics/images/painter 폴더 안에 "화가이름_작품번호.png"와 같은 형태로 저장하고 나중에 화가 작품 랜덤으로 불러올 시 python 랜덤 모듈 사용해서 작품 번호만 랜덤으로 추출하여 img url을 보내주려고 함
+- boards
+    1. URI
+        - /boards
+    2. method
+        - GET
+    3. description
+        - 화가별 유저 그림 게시판의 랜덤그림 불러옴
+    4. request
+        
+        ```json
+        headers={
+        	"type": "application/json",
+        }
+        ```
+        
+    5. response
+        - 200 OK
+        - 403 INVALID_DATA
+            
+            ```json
+            {
+            	"msg": "INVALID_DATA"
+            }
+            ```
 
 # DB
 

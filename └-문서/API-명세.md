@@ -367,10 +367,11 @@ DB에 저장되어있는 유저 그림, 화가 그림 💡
     
     ```
     user table
-    - id         (int, pk)
-    - email      (varchar(32), not null, unique)
-    - pw         (varchar(64), not null)
-    - nickname   (varchar(32), not null, unique)
+    - id           (int, pk)
+    - email        (varchar(32), not null, unique)
+    - pw           (varchar(64), not null)
+    - nickname     (varchar(32), not null, unique)
+    - painting_num (int, not null, default=0)      // 현재 유저가 가진 그림의 개수(연산량을 줄이기 위해)
     ```
     
 2. painting (모든 그림이 갖는 공통적 특성)
@@ -423,7 +424,7 @@ DB에 저장되어있는 유저 그림, 화가 그림 💡
 
     ```
     
-6. group
+6. painting_clf
 
 |id| name|
 |--|----|

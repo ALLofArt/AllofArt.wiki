@@ -382,7 +382,7 @@ DB에 저장되어있는 유저 그림, 화가 그림 💡
     - user_id    (int, fk, not null)          // user table의 id
     - artist_id (int, fk, not null)           // artist table의 id
     - img_url    (varchar(64), not null)      // 이미지 저장 경로
-    - like       (int, default=0)             // 좋아요 개수
+    - like_cnt       (int, default=0)             // 좋아요 개수
     - created_at (date, not null)             // 생성일
     - group      (int, fk, not null)          // 유저가 어떤 기능(화풍분석? style-transfer?)을 사용한 결과물인지 기록
     ```
@@ -390,7 +390,7 @@ DB에 저장되어있는 유저 그림, 화가 그림 💡
 3. style
     
     ```
-    painting table
+    style table
     - id          (int, pk)
     - painting_id (int, fk, not null)          // painting table 참조
     - artists_id    (int, fk, not null)        // 유사도 상위 5명의 id를 "_"로 join하여 저장

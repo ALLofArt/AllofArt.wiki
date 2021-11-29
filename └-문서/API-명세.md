@@ -384,7 +384,7 @@ DB에 저장되어있는 유저 그림, 화가 그림 💡
     - img_url    (varchar(64), not null)      // 이미지 저장 경로
     - like_cnt       (int, default=0)             // 좋아요 개수
     - created_at (date, not null)             // 생성일
-    - group      (int, fk, not null)          // 유저가 어떤 기능(화풍분석? style-transfer?)을 사용한 결과물인지 기록
+    - classification (int, not null)          // 유저가 어떤 기능(화풍분석? style-transfer?)을 사용한 결과물인지 기록
     ```
     
 3. style
